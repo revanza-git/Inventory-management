@@ -498,7 +498,7 @@ class UserRequestController extends Controller
             ->get(); 
 
         $data = PDF::loadview('ApprovedForm.exportFtb', ['list' =>$query,'noFtb'=>$noFtb,'name' =>$name, 'department'=>$department])->setPaper('a4', 'landscape');
-        return $data->download('ftb_'.$noFtb.'.pdf');
+        return $data->download($this->pdfFileName('ftb_', $noFtb));
 
         // return view('ApprovedForm.exportFtb', ['list' => $query, 'noFtb' => $noFtb, 'name' => $name, 'department' => $department]);        
     }
@@ -530,7 +530,7 @@ class UserRequestController extends Controller
 
         $data = PDF::loadview('ApprovedForm.exportHistoryFtb', ['list' => $history, 'noFtb' => $noFtb,'name' =>$name, 'department'=>$department, 'dtStockPartIn' => $dtStockPartIn,
         'tanggalFtb'=>$tanggalFtb])->setPaper('a4', 'landscape');
-        return $data->download('HistoriFtb_' . $noFtb . '.pdf');      
+        return $data->download($this->pdfFileName('HistoriFtb_', $noFtb));      
     }
 
 
@@ -650,7 +650,7 @@ class UserRequestController extends Controller
             ->get();
 
         $data = PDF::loadview('ApprovedForm.exportFkb', ['list' => $query, 'noFkb' => $noFkb, 'name' => $name, 'department' => $department])->setPaper('a4', 'landscape');;
-        return $data->download('fkb_' . $noFkb . '.pdf');
+        return $data->download($this->pdfFileName('fkb_', $noFkb));
         // return view('ApprovedForm.exportFkb', ['list' => $query, 'noFkb' => $noFkb, 'name' => $name, 'department' => $department]);        
     }
 
@@ -686,6 +686,16 @@ class UserRequestController extends Controller
             'list' => $history, 'noFkb' => $noFkb, 'name' => $name, 'department' => $department, 'dtStockPartOut' => $dtStockPartOut,
             'tanggalFkb' => $tanggalFkb
         ])->setPaper('a4', 'landscape');
-        return $data->download('HistoriFkb_' . $noFkb . '.pdf');
+        return $data->download($this->pdfFileName('HistoriFkb_', $noFkb));
+    }
+
+    /**
+     * Build a download file name for a document number such as "No.0024/NR/C220/FTB/XII/2026".
+     * Symfony's Content-Disposition helper (used by laravel-dompdf 3) rejects "/" and "\",
+     * so they are replaced with "_" (the same result browsers produced from the old raw header).
+     */
+    private function pdfFileName(string $prefix, $documentNumber): string
+    {
+        return $prefix . str_replace(['/', '\\'], '_', (string) $documentNumber) . '.pdf';
     }
 }

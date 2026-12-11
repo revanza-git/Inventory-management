@@ -1,0 +1,22 @@
+/*
+ * PDF (dompdf) styles for the FTB/FKB export templates.
+ *
+ * laravel-dompdf 2.x fetched the Bootstrap CDN stylesheet referenced by these templates and
+ * applied the subset of its rules it could parse. laravel-dompdf 3.x disables remote resources
+ * by default (safer), so the rules that affected the layout are reproduced here.
+ */
+p { margin-top: 0; margin-bottom: 1rem; }
+ol, ul { padding-left: 2rem; margin-top: 0; margin-bottom: 1rem; }
+.table { width: 100%; margin-bottom: 1rem; vertical-align: top; }
+.text-center { text-align: center !important; }
+.mt-2 { margin-top: .5rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+*, ::before, ::after { box-sizing: border-box; }
+h1, h2, h3, h4, h5, h6 { margin-top: 0; margin-bottom: .5rem; font-weight: 500; line-height: 1.2; }
+h6 { font-size: 1rem; }
+th { text-align: inherit; }
+.card-title { margin-bottom: .5rem; }
+.card-subtitle { margin-bottom: 0; }
+.col-8 { width: 66.66666667%; }
+.mt-3 { margin-top: 1rem !important; }
+.mt-5 { margin-top: 3rem !important; }

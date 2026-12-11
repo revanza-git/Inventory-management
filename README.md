@@ -33,9 +33,9 @@
 ## Quick Start
 
 ### Prerequisites
-- PHP 8.1+ with required extensions (pdo_sqlsrv, mbstring, openssl, etc.)
+- PHP 8.3+ with required extensions (pdo_sqlsrv, mbstring, openssl, gd, zip, etc.)
 - Composer 2.x
-- Node.js 16+ & npm
+- Node.js 20.19+ / 22.12+ & npm (only needed for the optional Vite build)
 - Microsoft SQL Server (Express or higher)
 - IIS 10 (or compatible web server)
 
@@ -131,7 +131,7 @@ For detailed setup instructions, see [Installation](#installation) section.
 ```
 
 ### Technology Stack
-- **Backend**: Laravel 8.x+ (PHP 8.x)
+- **Backend**: Laravel 13.x (PHP 8.3+)
 - **Database**: Microsoft SQL Server
 - **Web Server**: IIS 10
 - **Frontend**: Blade Templates + Bootstrap + JavaScript
@@ -390,7 +390,7 @@ For detailed setup instructions, see [Installation](#installation) section.
 ## Requirements
 
 ### System Requirements
-- **PHP 8.1+** with extensions:
+- **PHP 8.3+** with extensions:
   - pdo_sqlsrv (SQL Server driver)
   - mbstring (multibyte string support)
   - openssl (encryption)
@@ -401,8 +401,8 @@ For detailed setup instructions, see [Installation](#installation) section.
   - bcmath (precision mathematics)
   - fileinfo (file information)
 - **Composer 2.x**: PHP dependency management
-- **Node.js 16+** & **npm 8+**: Frontend asset compilation
-- **Microsoft SQL Server 2016+** (Express, Standard, or Enterprise)
+- **Node.js 20.19+ / 22.12+** & **npm**: Frontend asset compilation (Vite 8)
+- **Microsoft SQL Server 2017+** (Express, Standard, or Enterprise)
 - **IIS 10+** or Apache 2.4+ (web server)
 - **Windows Server 2016+** or Windows 10+ (recommended)
 
